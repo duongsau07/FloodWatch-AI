@@ -17,12 +17,12 @@ interface SidebarProps {
 }
 
 const NAV_ITEMS: { id: PageTab; label: string; subtitle: string; icon: any }[] = [
-  { id: 'dashboard', label: 'Dashboard', subtitle: 'Overview & KPIs', icon: LayoutDashboard },
-  { id: 'map', label: 'Susceptibility Map', subtitle: 'Hanoi Web GIS', icon: MapIcon },
-  { id: 'rainfall', label: 'Rainfall Monitor', subtitle: '1d / 3d / 7d Trends', icon: CloudRain },
-  { id: 'scenario', label: 'SHAP & Scenario Lab', subtitle: 'Live Inference', icon: Sliders },
-  { id: 'history', label: 'Historical Analysis', subtitle: 'Events & Logs', icon: History },
-  { id: 'admin', label: 'Data & ML Ops', subtitle: 'Models & Sources', icon: Database },
+  { id: 'dashboard', label: 'Tổng quan', subtitle: 'Chỉ số & thống kê', icon: LayoutDashboard },
+  { id: 'map', label: 'Bản đồ nguy cơ ngập', subtitle: 'Web GIS Hà Nội', icon: MapIcon },
+  { id: 'rainfall', label: 'Theo dõi lượng mưa', subtitle: 'Tích lũy 1 / 3 / 7 ngày', icon: CloudRain },
+  { id: 'scenario', label: 'Mô phỏng & Giải thích SHAP', subtitle: 'Suy luận thời gian thực', icon: Sliders },
+  { id: 'history', label: 'Lịch sử phân tích', subtitle: 'Sự kiện & nhật ký', icon: History },
+  { id: 'admin', label: 'Dữ liệu & Mô hình AI', subtitle: 'Nguồn & đánh giá ML', icon: Database },
 ]
 
 export function Sidebar({ activeTab, onSelectTab, modelVersion }: SidebarProps) {
@@ -34,7 +34,7 @@ export function Sidebar({ activeTab, onSelectTab, modelVersion }: SidebarProps) 
         </div>
         <div>
           <h1 className="text-base font-bold tracking-tight text-white">FloodWatch AI</h1>
-          <p className="text-[11px] font-medium text-sky-400">Hanoi Susceptibility GIS</p>
+          <p className="text-[11px] font-medium text-sky-400">Hệ thống GIS Ngập lụt Hà Nội</p>
         </div>
       </div>
 
@@ -65,10 +65,10 @@ export function Sidebar({ activeTab, onSelectTab, modelVersion }: SidebarProps) 
       <div className="m-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
         <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
           <Activity className="h-3.5 w-3.5" />
-          <span>XGBoost v{modelVersion} Active</span>
+          <span>XGBoost v{modelVersion} đang hoạt động</span>
         </div>
         <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
-          Grid-level (~600 m) susceptibility assessment. Not a deterministic street-level flood forecast.
+          Đánh giá mức độ dễ bị ngập theo ô lưới (~600 m), không phải hệ thống dự báo ngập chính xác từng con phố.
         </p>
       </div>
     </aside>

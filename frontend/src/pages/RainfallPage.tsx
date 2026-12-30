@@ -23,10 +23,10 @@ const DISTRICTS = [
 ]
 
 const YEAR_PRESETS = [
-  { label: '2024 (Typhoon Yagi)', start: '2024-01-01', end: '2024-12-31' },
-  { label: '2023 (Validation Year)', start: '2023-01-01', end: '2023-12-31' },
-  { label: '2022 (May Extreme Rain)', start: '2022-01-01', end: '2022-12-31' },
-  { label: '2018–2024 Full Archive', start: '2018-01-01', end: '2024-12-31' },
+  { label: 'Năm 2024 (Bão số 3 Yagi)', start: '2024-01-01', end: '2024-12-31' },
+  { label: 'Năm 2023 (Tập kiểm định Validation)', start: '2023-01-01', end: '2023-12-31' },
+  { label: 'Năm 2022 (Mưa cực đoan tháng 5)', start: '2022-01-01', end: '2022-12-31' },
+  { label: 'Toàn giai đoạn 2018 – 2024', start: '2018-01-01', end: '2024-12-31' },
 ]
 
 export function RainfallPage() {
@@ -51,10 +51,11 @@ export function RainfallPage() {
   }, [district, presetIdx, granularity])
 
   const isMonthly = data?.granularity === 'monthly'
+  const districtName = DISTRICTS.find((d) => d.code === district)?.name || district
 
   return (
     <div className="space-y-6">
-      {/* Filters */}
+      {/* Bộ lọc */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
         <div className="flex flex-wrap items-center gap-2">
           {DISTRICTS.map((d) => (
@@ -84,29 +85,36 @@ export function RainfallPage() {
           </select>
 
           <div className="flex rounded-lg border border-slate-700 bg-slate-950 p-0.5 text-xs">
-            {(['daily', 'monthly'] as const).map((g) => (
+            {[
+              { id: 'daily' as const, label: 'Theo ngày' },
+              { id: 'monthly' as const, label: 'Theo tháng' },
+            ].map((g) => (
               <button
-                key={g}
-                onClick={() => setGranularity(g)}
-                className={`rounded-md px-2.5 py-1 capitalize ${
-                  granularity === g ? 'bg-sky-500 text-slate-950 font-semibold' : 'text-slate-400'
+                key={g.id}
+                onClick={() => setGranularity(g.id)}
+                className={`rounded-md px-2.5 py-1 ${
+                  granularity === g.id ? 'bg-sky-500 text-slate-950 font-semibold' : 'text-slate-400'
                 }`}
               >
-                {g}
+                {g.label}
               </button>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Summary KPIs */}
+      {/* Thẻ tóm tắt */}
       {data?.summary && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ['Total Precipitation', `${data.summary.total_rainfall_mm ?? 0} mm`, 'Period cumulative'],
-            ['Peak 24h Rainfall', `${data.summary.max_1d_mm ?? 0} mm`, 'Single-day maximum'],
-            ['Peak 3-Day Window', `${data.summary.max_3d_mm ?? 0} mm`, 'Antecedent saturation'],
-            ['Peak 7-Day Window', `${data.summary.max_7d_mm ?? 0} mm`, `${data.summary.heavy_rain_days_gt_50mm ?? 0} heavy days (≥50mm)`],
+            ['Tổng lượng mưa', `${data.summary.total_rainfall_mm ?? 0} mm`, 'Tích lũy trong giai đoạn chọn'],
+            ['Lượng mưa đỉnh 24 giờ', `${data.summary.max_1d_mm ?? 0} mm`, 'Cực đại trong 1 ngày'],
+            ['Tổng mưa đỉnh 3 ngày', `${data.summary.max_3d_mm ?? 0} mm`, 'Phản ánh độ bão hòa mặt đất'],
+            [
+              'Tổng mưa đỉnh 7 ngày',
+              `${data.summary.max_7d_mm ?? 0} mm`,
+              `${data.summary.heavy_rain_days_gt_50mm ?? 0} ngày mưa to (≥ 50 mm)`,
+            ],
           ].map(([label, val, sub]) => (
             <div key={label} className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
               <div className="flex items-center justify-between text-xs text-slate-400">
@@ -120,23 +128,23 @@ export function RainfallPage() {
         </div>
       )}
 
-      {/* Main Chart */}
+      {/* Biểu đồ chính */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-semibold text-white">
-              Precipitation Time Series & Rolling Accumulation ({district})
+              Chuỗi lượng mưa & Tích lũy trượt – Quận {districtName}
             </h3>
             <p className="text-xs text-slate-400">
-              Source: {data?.summary?.source || 'CHIRPS v3 / NASA GPM IMERG'} · Native scale: ~
-              {data?.summary?.native_resolution_deg ?? 0.05}° (mesoscale district resolution, not street-level gauges)
+              Nguồn: {data?.summary?.source || 'CHIRPS v3 / NASA GPM IMERG'} · Độ phân giải lưới ~
+              {data?.summary?.native_resolution_deg ?? 0.05}° (quy mô quận, không phải trạm đo cấp đường phố)
             </p>
           </div>
         </div>
 
         {loading ? (
           <div className="flex h-80 items-center justify-center text-xs text-slate-400">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-sky-400" /> Loading precipitation archive...
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-sky-400" /> Đang tải dữ liệu lượng mưa...
           </div>
         ) : (
           <div className="h-96">
@@ -165,11 +173,11 @@ export function RainfallPage() {
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
                 {isMonthly ? (
                   <>
-                    <Bar dataKey="rainfall_total_mm" name="Monthly Total (mm)" fill="#38bdf8" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="rainfall_total_mm" name="Tổng mưa tháng (mm)" fill="#38bdf8" radius={[4, 4, 0, 0]} />
                     <Line
                       type="monotone"
                       dataKey="max_7d_mm"
-                      name="Peak 7d Window (mm)"
+                      name="Đỉnh tích lũy 7 ngày (mm)"
                       stroke="#f97316"
                       strokeWidth={2}
                       dot={false}
@@ -177,11 +185,11 @@ export function RainfallPage() {
                   </>
                 ) : (
                   <>
-                    <Bar dataKey="rainfall_1d" name="Daily Rainfall (mm)" fill="#38bdf8" opacity={0.7} />
+                    <Bar dataKey="rainfall_1d" name="Mưa theo ngày (mm)" fill="#38bdf8" opacity={0.7} />
                     <Line
                       type="monotone"
                       dataKey="rainfall_3d"
-                      name="3-Day Cumulative (mm)"
+                      name="Mưa tích lũy 3 ngày (mm)"
                       stroke="#f59e0b"
                       strokeWidth={2}
                       dot={false}
@@ -189,7 +197,7 @@ export function RainfallPage() {
                     <Line
                       type="monotone"
                       dataKey="rainfall_7d"
-                      name="7-Day Cumulative (mm)"
+                      name="Mưa tích lũy 7 ngày (mm)"
                       stroke="#ef4444"
                       strokeWidth={2}
                       dot={false}

@@ -16,26 +16,26 @@ interface Props {
   height?: number
 }
 
-const FEATURE_LABELS: Record<string, string> = {
-  rainfall_1d: 'Rainfall 1d (mm)',
-  rainfall_3d: 'Rainfall 3d (mm)',
-  rainfall_7d: 'Rainfall 7d (mm)',
-  rainfall_max_7d: 'Peak Rain 7d (mm)',
-  elevation: 'Elevation (m)',
-  slope: 'Slope (°)',
-  relative_elevation: 'Rel. Elevation (m)',
-  distance_to_river: 'Dist. to River (m)',
-  impervious_ratio: 'Impervious Ratio',
-  ndwi: 'Sentinel-2 NDWI',
-  sar_vv_change: 'Sentinel-1 VV Δ (dB)',
-  topographic_wetness_proxy: 'Wetness Proxy',
-  rain_intensity_ratio: 'Rain Intensity Ratio',
-  drainage_stress_index: 'Drainage Stress Idx',
+export const FEATURE_LABELS_VI: Record<string, string> = {
+  rainfall_1d: 'Mưa 1 ngày (mm)',
+  rainfall_3d: 'Mưa tích lũy 3 ngày (mm)',
+  rainfall_7d: 'Mưa tích lũy 7 ngày (mm)',
+  rainfall_max_7d: 'Mưa đỉnh trong 7 ngày',
+  elevation: 'Độ cao địa hình (m)',
+  slope: 'Độ dốc (°)',
+  relative_elevation: 'Độ chênh cao cục bộ (m)',
+  distance_to_river: 'Khoảng cách tới sông (m)',
+  impervious_ratio: 'Tỷ lệ bề mặt bê tông hóa',
+  ndwi: 'Chỉ số nước NDWI',
+  sar_vv_change: 'Biến đổi radar Sentinel-1 (dB)',
+  topographic_wetness_proxy: 'Chỉ số ẩm địa hình',
+  rain_intensity_ratio: 'Tỷ lệ cường độ mưa',
+  drainage_stress_index: 'Chỉ số áp lực thoát nước',
 }
 
 export function ShapWaterfallChart({ contributions, height = 270 }: Props) {
   const data = contributions.map((c) => ({
-    name: FEATURE_LABELS[c.feature] || c.feature,
+    name: FEATURE_LABELS_VI[c.feature] || c.feature,
     feature: c.feature,
     value: c.feature_value,
     shap: Number(c.shap_value.toFixed(4)),
@@ -50,7 +50,7 @@ export function ShapWaterfallChart({ contributions, height = 270 }: Props) {
           <YAxis
             type="category"
             dataKey="name"
-            width={136}
+            width={158}
             tick={{ fill: '#cbd5e1', fontSize: 11 }}
             stroke="#334155"
           />
@@ -62,8 +62,8 @@ export function ShapWaterfallChart({ contributions, height = 270 }: Props) {
               fontSize: '12px',
             }}
             formatter={(val: any, _name: any, item: any) => [
-              `${val >= 0 ? '+' : ''}${val} log-odds (input = ${item.payload.value})`,
-              'SHAP Attribution',
+              `${val >= 0 ? '+' : ''}${val} log-odds (giá trị = ${item.payload.value})`,
+              'Đóng góp SHAP',
             ]}
           />
           <ReferenceLine x={0} stroke="#64748b" strokeWidth={1.5} />

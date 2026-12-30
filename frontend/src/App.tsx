@@ -18,28 +18,28 @@ import type {
 
 const TAB_META: Record<PageTab, { title: string; subtitle: string }> = {
   dashboard: {
-    title: 'Executive Susceptibility Dashboard',
-    subtitle: 'District-level exposure, tier distribution, and validated XGBoost metrics',
+    title: 'Bảng điều khiển Tổng quan Nguy cơ Ngập',
+    subtitle: 'Phân bố mức độ dễ bị ngập theo quận, ô lưới 600 m và chỉ số đánh giá mô hình XGBoost',
   },
   map: {
-    title: 'Interactive Flood Susceptibility Map',
-    subtitle: 'Click any 600 m Hanoi grid cell for live inference and local SHAP attribution',
+    title: 'Bản đồ Tương tác Mức độ Dễ bị Ngập',
+    subtitle: 'Chọn bất kỳ ô lưới 600 m nào tại Hà Nội để chạy suy luận trực tiếp và xem giải thích SHAP',
   },
   rainfall: {
-    title: 'Precipitation & Rolling Window Monitor',
-    subtitle: 'Daily, 3-day, and 7-day cumulative rainfall tracking across Hanoi districts',
+    title: 'Theo dõi Lượng mưa & Tích lũy theo Cửa sổ',
+    subtitle: 'Chuỗi lượng mưa ngày và tổng mưa tích lũy 3 ngày / 7 ngày tại các quận Hà Nội',
   },
   scenario: {
-    title: 'Prediction Detail & What-If Scenario Lab',
-    subtitle: 'Simulate hydrological conditions and inspect SHAP feature contributions',
+    title: 'Chi tiết Dự đoán & Mô phỏng Kịch bản (SHAP)',
+    subtitle: 'Điều chỉnh địa hình, lượng mưa, ảnh vệ tinh để quan sát tác động tới xác suất dễ bị ngập',
   },
   history: {
-    title: 'Historical Events & Inference Audit Log',
-    subtitle: 'Verified storm catalog (with NULL uncertain labels) and persisted predictions',
+    title: 'Lịch sử Sự kiện Ngập & Nhật ký Phân tích',
+    subtitle: 'Danh mục sự kiện lịch sử (bảo toàn nhãn NULL chưa xác định) và lịch sử dự đoán đã lưu',
   },
   admin: {
-    title: 'Data Governance & MLOps Registry',
-    subtitle: 'Model benchmarks, Spatial LODO CV, global SHAP importance, and pipeline logs',
+    title: 'Quản trị Dữ liệu & Theo dõi Mô hình (MLOps)',
+    subtitle: 'So sánh Logistic Regression / Random Forest / XGBoost, SHAP toàn cục, nguồn dữ liệu và log',
   },
 }
 
@@ -67,7 +67,7 @@ export default function App() {
     setError(null)
     fetchAnalyticsSummary(selectedDate)
       .then(setSummary)
-      .catch((err) => setError(err?.message || 'Could not reach FloodWatch AI API'))
+      .catch((err) => setError(err?.message || 'Không thể kết nối tới máy chủ API FloodWatch AI'))
       .finally(() => setLoading(false))
   }, [selectedDate])
 
