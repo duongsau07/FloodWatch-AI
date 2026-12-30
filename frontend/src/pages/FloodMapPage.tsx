@@ -1,7 +1,7 @@
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useState } from 'react'
 import { GeoJSON, MapContainer, TileLayer } from 'react-leaflet'
-import { Layers, Loader2, Sparkles, X } from 'lucide-react'
+import { Globe, Layers, Loader2, Sparkles, X } from 'lucide-react'
 import { fetchGrids, fetchRivers, runPredict } from '../api/client'
 import { RiskBadge } from '../components/RiskBadge'
 import { ShapWaterfallChart } from '../components/ShapWaterfallChart'
@@ -9,6 +9,30 @@ import type { GridLayerResponse, GridProperties, PredictionResult } from '../typ
 
 interface Props {
   selectedDate: string
+}
+
+type BasemapMode = 'street' | 'dark' | 'satellite'
+
+const BASEMAPS: Record<
+  BasemapMode,
+  { label: string; url: string; attribution: string; className?: string }
+> = {
+  street: {
+    label: 'Street Map',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  },
+  dark: {
+    label: 'Dark GIS',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    className: 'dark-osm-tiles',
+  },
+  satellite: {
+    label: 'Satellite',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+  },
 }
 
 const DISTRICTS = [
@@ -22,6 +46,7 @@ const DISTRICTS = [
 
 export function FloodMapPage({ selectedDate }: Props) {
   const [districtFilter, setDistrictFilter] = useState('ALL')
+  const [basemap, setBasemap] = useState<BasemapMode>('street')
   const [showRivers, setShowRivers] = useState(true)
   const [layer, setLayer] = useState<GridLayerResponse | null>(null)
   const [rivers, setRivers] = useState<GeoJSON.FeatureCollection | null>(null)
@@ -72,6 +97,8 @@ export function FloodMapPage({ selectedDate }: Props) {
     }
   }
 
+  const activeBasemap = BASEMAPS[basemap]
+
   return (
     <div className="space-y-4">
       {/* Map Controls */}
@@ -92,7 +119,23 @@ export function FloodMapPage({ selectedDate }: Props) {
           ))}
         </div>
 
-        <div className="flex items-center gap-4 text-xs text-slate-300">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+          {/* Basemap Switcher */}
+          <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 p-0.5">
+            <Globe className="ml-1.5 h-3.5 w-3.5 text-sky-400" />
+            {(Object.keys(BASEMAPS) as BasemapMode[]).map((mode) => (
+              <button
+                key={mode}
+                onClick={() => setBasemap(mode)}
+                className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
+                  basemap === mode ? 'bg-sky-500 text-slate-950 font-semibold' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {BASEMAPS[mode].label}
+              </button>
+            ))}
+          </div>
+
           <label className="flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
@@ -101,7 +144,7 @@ export function FloodMapPage({ selectedDate }: Props) {
               className="rounded border-slate-600 bg-slate-800 text-sky-500"
             />
             <Layers className="h-3.5 w-3.5 text-sky-400" />
-            <span>River & Drainage Network</span>
+            <span>Rivers</span>
           </label>
           {layer && (
             <span className="font-mono text-slate-400">
@@ -117,7 +160,11 @@ export function FloodMapPage({ selectedDate }: Props) {
 
       {/* Map + Inspector */}
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 lg:col-span-2">
+        <div
+          className={`relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 lg:col-span-2 ${
+            activeBasemap.className || ''
+          }`}
+        >
           {loading && (
             <div className="absolute inset-0 z-[500] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm">
               <div className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs text-sky-300">
@@ -128,14 +175,16 @@ export function FloodMapPage({ selectedDate }: Props) {
 
           <div className="h-[580px] w-full">
             <MapContainer
-              center={[21.002, 105.838]}
-              zoom={12}
+              center={[21.003, 105.838]}
+              zoom={13}
               style={{ height: '100%', width: '100%' }}
               scrollWheelZoom
             >
               <TileLayer
-                attribution='&copy; <a href="https://carto.com/">CARTO</a> &copy; OpenStreetMap'
-                url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                key={basemap}
+                attribution={activeBasemap.attribution}
+                url={activeBasemap.url}
+                maxZoom={19}
               />
 
               {layer && layer.features.length > 0 && (
@@ -147,9 +196,9 @@ export function FloodMapPage({ selectedDate }: Props) {
                     const isSelected = selectedCell?.grid_id === p.grid_id
                     return {
                       fillColor: p.risk_color,
-                      fillOpacity: isSelected ? 0.85 : 0.58,
+                      fillOpacity: isSelected ? 0.82 : 0.52,
                       color: isSelected ? '#ffffff' : '#0f172a',
-                      weight: isSelected ? 2.5 : 0.8,
+                      weight: isSelected ? 2.5 : 0.9,
                     }
                   }}
                   onEachFeature={(feature: any, leafletLayer) => {
@@ -170,9 +219,9 @@ export function FloodMapPage({ selectedDate }: Props) {
                   key="rivers-overlay"
                   data={rivers as any}
                   style={() => ({
-                    color: '#38bdf8',
-                    weight: 2.5,
-                    opacity: 0.85,
+                    color: '#0284c7',
+                    weight: 3,
+                    opacity: 0.9,
                   })}
                 />
               )}
@@ -180,7 +229,7 @@ export function FloodMapPage({ selectedDate }: Props) {
           </div>
 
           {/* Floating Legend */}
-          <div className="absolute bottom-4 left-4 z-[400] rounded-xl border border-slate-700/80 bg-slate-950/90 p-3 text-[11px] backdrop-blur">
+          <div className="absolute bottom-4 left-4 z-[400] rounded-xl border border-slate-700/80 bg-slate-950/90 p-3 text-[11px] shadow-lg backdrop-blur">
             <div className="mb-1.5 font-semibold text-slate-200">Susceptibility Probability</div>
             <div className="space-y-1 text-slate-300">
               {[
