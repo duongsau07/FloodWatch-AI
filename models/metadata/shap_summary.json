@@ -1,0 +1,70 @@
+{
+  "global_importance": [
+    {
+      "feature": "drainage_stress_index",
+      "mean_abs_shap": 1.62985
+    },
+    {
+      "feature": "sar_vv_change",
+      "mean_abs_shap": 0.42206
+    },
+    {
+      "feature": "rainfall_3d",
+      "mean_abs_shap": 0.4098
+    },
+    {
+      "feature": "rainfall_1d",
+      "mean_abs_shap": 0.2995
+    },
+    {
+      "feature": "elevation",
+      "mean_abs_shap": 0.25666
+    },
+    {
+      "feature": "rain_intensity_ratio",
+      "mean_abs_shap": 0.20353
+    },
+    {
+      "feature": "impervious_ratio",
+      "mean_abs_shap": 0.18624
+    },
+    {
+      "feature": "rainfall_7d",
+      "mean_abs_shap": 0.18416
+    },
+    {
+      "feature": "relative_elevation",
+      "mean_abs_shap": 0.18096
+    },
+    {
+      "feature": "distance_to_river",
+      "mean_abs_shap": 0.13155
+    },
+    {
+      "feature": "topographic_wetness_proxy",
+      "mean_abs_shap": 0.12673
+    },
+    {
+      "feature": "ndwi",
+      "mean_abs_shap": 0.11753
+    },
+    {
+      "feature": "slope",
+      "mean_abs_shap": 0.10028
+    },
+    {
+      "feature": "rainfall_max_7d",
+      "mean_abs_shap": 0.07218
+    }
+  ],
+  "sample_explained": {
+    "grid_id": "HN_HM_008",
+    "observation_date": "2024-09-10",
+    "predicted_probability": 0.9978
+  },
+  "figures": {
+    "summary": "shap_summary.png",
+    "dependence": "shap_dependence.png",
+    "waterfall": "shap_waterfall_sample.png"
+  }
+}

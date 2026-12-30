@@ -1,0 +1,68 @@
+{
+  "active_model": "xgboost",
+  "optimal_f1_threshold": 0.495,
+  "recall_priority_threshold": 0.495,
+  "selection_basis": "Optimized on temporal validation split (2023 events); not defaulted to 0.5",
+  "model_thresholds": {
+    "logistic_regression": {
+      "threshold": 0.55,
+      "val_fbeta": 0.8197,
+      "val_f1": 0.8197,
+      "val_precision": 0.8224,
+      "val_recall": 0.817
+    },
+    "random_forest": {
+      "threshold": 0.51,
+      "val_fbeta": 0.835,
+      "val_f1": 0.835,
+      "val_precision": 0.8611,
+      "val_recall": 0.8105
+    },
+    "xgboost": {
+      "threshold": 0.495,
+      "val_fbeta": 0.8278,
+      "val_f1": 0.8278,
+      "val_precision": 0.8389,
+      "val_recall": 0.817
+    },
+    "xgboost_recall_priority": {
+      "threshold": 0.495,
+      "val_fbeta": 0.8236,
+      "val_f1": 0.8278,
+      "val_precision": 0.8389,
+      "val_recall": 0.817
+    }
+  },
+  "risk_tiers": [
+    {
+      "level": "VERY_LOW",
+      "min_prob": 0.0,
+      "max_prob": 0.2,
+      "color": "#10b981"
+    },
+    {
+      "level": "LOW",
+      "min_prob": 0.2,
+      "max_prob": 0.4,
+      "color": "#84cc16"
+    },
+    {
+      "level": "MODERATE",
+      "min_prob": 0.4,
+      "max_prob": 0.6,
+      "color": "#f59e0b"
+    },
+    {
+      "level": "HIGH",
+      "min_prob": 0.6,
+      "max_prob": 0.8,
+      "color": "#f97316"
+    },
+    {
+      "level": "VERY_HIGH",
+      "min_prob": 0.8,
+      "max_prob": 1.01,
+      "color": "#ef4444"
+    }
+  ]
+}

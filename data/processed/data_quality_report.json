@@ -1,0 +1,135 @@
+{
+  "overall_passed": true,
+  "grid_validation": {
+    "passed": true,
+    "grid_count": 213,
+    "crs": "EPSG:4326",
+    "invalid_geometries": 0,
+    "duplicate_grid_ids": 0,
+    "bounds_wgs84": [
+      105.77601,
+      20.95762,
+      105.89715,
+      21.05037
+    ],
+    "errors": []
+  },
+  "dataset_validation": {
+    "validated_at_utc": "2026-12-30T07:39:24.252168+00:00",
+    "passed": true,
+    "total_rows": 2769,
+    "unique_grids": 213,
+    "unique_dates": 13,
+    "labeled_rows": 2610,
+    "uncertain_null_label_rows": 159,
+    "positive_label_count": 1136,
+    "negative_label_count": 1474,
+    "positive_class_rate": 0.4352,
+    "duplicate_keys": 0,
+    "schema_sample_failures": 0,
+    "missing_rates": {
+      "grid_id": 0.0,
+      "district_code": 0.0,
+      "district_name": 0.0,
+      "district_name_en": 0.0,
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "cell_area_km2": 0.0,
+      "elevation": 0.0,
+      "slope": 0.0,
+      "relative_elevation": 0.0,
+      "distance_to_river": 0.0,
+      "impervious_ratio": 0.0,
+      "observation_date": 0.0,
+      "rainfall_mm": 0.0,
+      "source": 0.0,
+      "resolution_deg": 0.0,
+      "rainfall_1d": 0.0,
+      "rainfall_3d": 0.0,
+      "rainfall_7d": 0.0,
+      "rainfall_mean_7d": 0.0,
+      "rainfall_max_7d": 0.0,
+      "event_id": 0.0,
+      "event_name": 0.0,
+      "event_severity": 0.0,
+      "split_role": 0.0,
+      "label_source": 0.0,
+      "ndwi": 0.013,
+      "sar_vv_change": 0.0,
+      "flood_label": 0.0574,
+      "label_confidence": 0.0,
+      "label_method": 0.0,
+      "topographic_wetness_proxy": 0.0,
+      "rain_intensity_ratio": 0.0,
+      "drainage_stress_index": 0.0
+    },
+    "feature_stats": {
+      "elevation": {
+        "min": 3.238,
+        "mean": 7.6866,
+        "median": 7.516,
+        "max": 12.742,
+        "std": 2.0833,
+        "missing_count": 0
+      },
+      "slope": {
+        "min": 0.038,
+        "mean": 0.1371,
+        "median": 0.129,
+        "max": 0.522,
+        "std": 0.0534,
+        "missing_count": 0
+      },
+      "distance_to_river": {
+        "min": 15.9,
+        "mean": 728.3732,
+        "median": 681.7,
+        "max": 2192.0,
+        "std": 465.6339,
+        "missing_count": 0
+      },
+      "rainfall_1d": {
+        "min": 6.68,
+        "mean": 91.2419,
+        "median": 92.28,
+        "max": 241.43,
+        "std": 63.5132,
+        "missing_count": 0
+      },
+      "rainfall_3d": {
+        "min": 13.43,
+        "mean": 151.0778,
+        "median": 160.74,
+        "max": 400.01,
+        "std": 98.7062,
+        "missing_count": 0
+      },
+      "rainfall_7d": {
+        "min": 22.33,
+        "mean": 202.8613,
+        "median": 223.9,
+        "max": 513.38,
+        "std": 122.6729,
+        "missing_count": 0
+      },
+      "ndwi": {
+        "min": -0.5218,
+        "mean": -0.1124,
+        "median": -0.1141,
+        "max": 0.363,
+        "std": 0.1346,
+        "missing_count": 36
+      },
+      "sar_vv_change": {
+        "min": -4.661,
+        "mean": -1.0563,
+        "median": -0.98,
+        "max": 2.006,
+        "std": 1.0904,
+        "missing_count": 0
+      }
+    },
+    "errors": [],
+    "warnings": []
+  }
+}

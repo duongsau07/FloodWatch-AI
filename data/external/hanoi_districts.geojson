@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "hanoi_districts",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "district_code": "HK", "district_name": "Hoàn Kiếm", "district_name_en": "Hoan Kiem", "description": "Historic urban core adjacent to the Red River dike and Hoàn Kiếm Lake.", "base_elevation_m": 10.8, "impervious_base": 0.9, "flood_prone_factor": 0.35 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 105.842, 21.018 ], [ 105.862, 21.018 ], [ 105.865, 21.032 ], [ 105.854, 21.044 ], [ 105.842, 21.038 ], [ 105.842, 21.018 ] ] ] } },
+{ "type": "Feature", "properties": { "district_code": "HBT", "district_name": "Hai Bà Trưng", "district_name_en": "Hai Ba Trung", "description": "Dense urban district drained by the Kim Ngưu and Sét canals.", "base_elevation_m": 8.6, "impervious_base": 0.86, "flood_prone_factor": 0.55 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 105.838, 20.996 ], [ 105.875, 20.996 ], [ 105.877, 21.018 ], [ 105.842, 21.018 ], [ 105.838, 20.996 ] ] ] } },
+{ "type": "Feature", "properties": { "district_code": "HM", "district_name": "Hoàng Mai", "district_name_en": "Hoang Mai", "description": "Low-lying southern drainage basin encompassing Tô Lịch, Kim Ngưu, and Yên Sở lakes.", "base_elevation_m": 5.8, "impervious_base": 0.76, "flood_prone_factor": 0.88 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 105.822, 20.958 ], [ 105.895, 20.958 ], [ 105.898, 20.996 ], [ 105.838, 20.996 ], [ 105.822, 20.985 ], [ 105.822, 20.958 ] ] ] } },
+{ "type": "Feature", "properties": { "district_code": "TX", "district_name": "Thanh Xuân", "district_name_en": "Thanh Xuan", "description": "Western urban drainage corridor along Tô Lịch River with recurrent storm inundation points.", "base_elevation_m": 7.1, "impervious_base": 0.84, "flood_prone_factor": 0.76 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 105.792, 20.982 ], [ 105.838, 20.982 ], [ 105.842, 21.008 ], [ 105.802, 21.01 ], [ 105.792, 20.996 ], [ 105.792, 20.982 ] ] ] } },
+{ "type": "Feature", "properties": { "district_code": "CG", "district_name": "Cầu Giấy", "district_name_en": "Cau Giay", "description": "Rapidly urbanized western basin between Tô Lịch and Nhuệ rivers.", "base_elevation_m": 7.9, "impervious_base": 0.82, "flood_prone_factor": 0.62 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 105.776, 21.01 ], [ 105.814, 21.01 ], [ 105.814, 21.048 ], [ 105.778, 21.048 ], [ 105.776, 21.01 ] ] ] } }
+]
+}

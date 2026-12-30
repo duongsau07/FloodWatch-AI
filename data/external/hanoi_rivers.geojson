@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "hanoi_rivers",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "river_id": "RIV_HONG", "name": "Sông Hồng (Red River)", "type": "major_river" }, "geometry": { "type": "LineString", "coordinates": [ [ 105.845, 21.055 ], [ 105.862, 21.036 ], [ 105.878, 21.012 ], [ 105.894, 20.985 ], [ 105.902, 20.955 ] ] } },
+{ "type": "Feature", "properties": { "river_id": "RIV_TOLICH", "name": "Sông Tô Lịch", "type": "urban_drainage" }, "geometry": { "type": "LineString", "coordinates": [ [ 105.805, 21.046 ], [ 105.806, 21.025 ], [ 105.812, 21.005 ], [ 105.818, 20.988 ], [ 105.832, 20.968 ], [ 105.842, 20.955 ] ] } },
+{ "type": "Feature", "properties": { "river_id": "RIV_KIMNGUU", "name": "Sông Kim Ngưu", "type": "urban_drainage" }, "geometry": { "type": "LineString", "coordinates": [ [ 105.858, 21.012 ], [ 105.861, 20.996 ], [ 105.863, 20.978 ], [ 105.866, 20.958 ] ] } },
+{ "type": "Feature", "properties": { "river_id": "RIV_SET", "name": "Sông Sét", "type": "urban_drainage" }, "geometry": { "type": "LineString", "coordinates": [ [ 105.845, 21.006 ], [ 105.847, 20.988 ], [ 105.852, 20.966 ], [ 105.858, 20.958 ] ] } },
+{ "type": "Feature", "properties": { "river_id": "RIV_NHUE", "name": "Sông Nhuệ", "type": "suburban_river" }, "geometry": { "type": "LineString", "coordinates": [ [ 105.774, 21.048 ], [ 105.776, 21.022 ], [ 105.782, 20.994 ], [ 105.792, 20.965 ] ] } }
+]
+}

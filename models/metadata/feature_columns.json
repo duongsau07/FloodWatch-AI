@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "feature_columns": [
+    "elevation",
+    "slope",
+    "relative_elevation",
+    "distance_to_river",
+    "impervious_ratio",
+    "rainfall_1d",
+    "rainfall_3d",
+    "rainfall_7d",
+    "rainfall_max_7d",
+    "ndwi",
+    "sar_vv_change",
+    "topographic_wetness_proxy",
+    "rain_intensity_ratio",
+    "drainage_stress_index"
+  ],
+  "feature_count": 14,
+  "imputation_strategy": "median_fitted_on_train_only"
+}
